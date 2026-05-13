@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Positivity</title>
+    <style>
+        body { 
+            height: 100vh; display: flex; align-items: center; justify-content: center; 
+            font-family: sans-serif; background: #f0f4f8; text-align: center;
+        }
+        .card { background: white; padding: 2rem; border-radius: 20px; shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #2d3748; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1 id="message">Loading your sunshine...</h1>
+    </div>
+
+    <script>
+        const messages = [
+            "You are capable of amazing things!",
+            "Believe in yourself as much as I believe in you.",
+            "Today is a fresh start. Make it count.",
+            "You're doing better than you think you are.",
+            "The world is better because you are in it."
+        ];
+
+        // This math ensures the message only changes when the date changes
+        const today = new Date();
+        const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+        const index = dayOfYear % messages.length;
+
+        document.getElementById('message').innerText = messages[index];
+    </script>
+</body>
+</html>
