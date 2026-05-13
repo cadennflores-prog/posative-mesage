@@ -6,32 +6,76 @@
     <title>Daily Positivity</title>
     <style>
         body { 
-            height: 100vh; display: flex; align-items: center; justify-content: center; 
-            font-family: sans-serif; background: #f0f4f8; text-align: center;
+            height: 100vh; 
+            margin: 0;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            text-align: center;
         }
-        .card { background: white; padding: 2rem; border-radius: 20px; shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        h1 { color: #2d3748; }
+        .card { 
+            background: white; 
+            padding: 3rem; 
+            border-radius: 30px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            max-width: 80%;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        h1 { 
+            color: #4a5568; 
+            font-size: 2rem;
+            line-height: 1.4;
+        }
+        .label {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            color: #a0aec0;
+            margin-bottom: 1rem;
+            display: block;
+        }
     </style>
 </head>
 <body>
     <div class="card">
-        <h1 id="message">Loading your sunshine...</h1>
+        <span class="label">Your Daily Message</span>
+        <h1 id="message">Loading sunshine...</h1>
     </div>
 
     <script>
+        // Compiled messages from c5d80182-5245-459f-b016-399bbf3b323d, 
+        // aa0150b3-3fff-4e5b-902d-4452fcd03c06, and 155d19b0-e1d7-4090-86a4-8314486409a9
         const messages = [
             "You are capable of amazing things!",
-            "Believe in yourself as much as I believe in you.",
-            "Today is a fresh start. Make it count.",
-            "You're doing better than you think you are.",
-            "The world is better because you are in it."
+            "Every step forward is a victory.",
+            "Hard moments pass but the lessons stay.",
+            "You've got this!",
+            "You are stronger than you think, and braver than you feel.",
+            "Even on the toughest days, your strength shines through.",
+            "Be as kind to yourself as you are to others.",
+            "You don't have to stay positive, just stay open to what’s possible.",
+            "A new perspective can turn obstacles into stepping stones.",
+            "Growth isn’t always visible, but that doesn’t mean it’s not happening.",
+            "Fall seven times and stand up eight.",
+            "You are always one decision away from a completely different life.",
+            "Start where you are. Use what you have. Do what you can.",
+            "I am capable of achieving great things and I allow myself to take a break and do something I enjoy.",
+            "I choose to approach my problems with a calm heart and mind.",
+            "I trust myself.",
+            "I make a difference in the world."
         ];
 
-        // This math ensures the message only changes when the date changes
-        const today = new Date();
-        const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+        // Logic to rotate the message based on the day of the year
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const diff = now - start;
+        const oneDay = 1000 * 60 * 60 * 24;
+        const dayOfYear = Math.floor(diff / oneDay);
+        
+        // Pick the message
         const index = dayOfYear % messages.length;
-
         document.getElementById('message').innerText = messages[index];
     </script>
 </body>
